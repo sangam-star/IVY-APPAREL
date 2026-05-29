@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Rewrite everything to the public/ directory
+RewriteCond %{REQUEST_URI} !^/ecommerce-5th/public/
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Deny access to sensitive file types
+<FilesMatch "\.(sql|md)$">
+    Deny from all
+</FilesMatch>
+
+# PHP settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
